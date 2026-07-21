@@ -1,0 +1,117 @@
+{
+  "name": "Interview Feedback Generation",
+  "type": "ai",
+  "description": "Generate comprehensive feedback for completed interviews based on call logs and performance",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "totalScore": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Overall interview score out of 100"
+      },
+      "categoryScores": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Category name (e.g., Technical Skills, Communication, Problem Solving)"
+            },
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Score for this category"
+            },
+            "comment": {
+              "type": "string",
+              "description": "Detailed feedback for this category"
+            }
+          },
+          "required": ["name", "score", "comment"]
+        },
+        "description": "Breakdown of scores by different evaluation categories"
+      },
+      "strengths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of candidate's key strengths demonstrated during the interview"
+      },
+      "areasForImprovement": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Areas where the candidate can improve"
+      },
+      "finalAssessment": {
+        "type": "string",
+        "description": "Overall assessment and recommendation (e.g., Strong Hire, Hire, No Hire, etc.)"
+      },
+      "technicalCompetency": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": ["expert", "proficient", "intermediate", "beginner"],
+            "description": "Overall technical competency level"
+          },
+          "specificSkills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "skill": {
+                  "type": "string",
+                  "description": "Specific technical skill evaluated"
+                },
+                "rating": {
+                  "type": "string",
+                  "enum": ["excellent", "good", "fair", "poor"],
+                  "description": "Rating for this specific skill"
+                },
+                "notes": {
+                  "type": "string",
+                  "description": "Notes about this skill"
+                }
+              },
+              "required": ["skill", "rating", "notes"]
+            }
+          }
+        },
+        "required": ["level", "specificSkills"]
+      },
+      "communicationSkills": {
+        "type": "object",
+        "properties": {
+          "clarity": {
+            "type": "string",
+            "enum": ["excellent", "good", "fair", "poor"],
+            "description": "How clearly the candidate communicated their thoughts"
+          },
+          "articulation": {
+            "type": "string",
+            "enum": ["excellent", "good", "fair", "poor"],
+            "description": "How well the candidate articulated technical concepts"
+          },
+          "listening": {
+            "type": "string",
+            "enum": ["excellent", "good", "fair", "poor"],
+            "description": "How well the candidate listened and responded to questions"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Additional notes about communication skills"
+          }
+        },
+        "required": ["clarity", "articulation", "listening", "notes"]
+      }
+    },
+    "required": ["totalScore", "categoryScores", "strengths", "areasForImprovement", "finalAssessment", "technicalCompetency", "communicationSkills"]
+  }
+}

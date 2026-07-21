@@ -1,0 +1,40 @@
+{
+  "name": "Interview Data Collection",
+  "type": "ai",
+  "description": "Extract essential interview candidate information for interview setup",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "role": {
+        "type": "string",
+        "enum": ["frontend", "backend", "fullstack", "devops", "data-scientist", "mobile", "other"],
+        "description": "Desired role or position"
+      },
+      "level": {
+        "type": "string",
+        "enum": ["junior", "mid", "senior", "lead", "principal"],
+        "description": "Experience level"
+      },
+      "techstack": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Technologies, frameworks, or programming languages the candidate mentions they know or want to work with"
+      },
+      "type": {
+        "type": "string",
+        "enum": ["technical", "behavioral", "system-design", "coding", "mixed"],
+        "description": "Type of interview the candidate prefers"
+      },
+      "questionCount": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "description": "Number of questions the candidate wants in the interview (1-10)"
+      }
+    },
+    "required": ["role", "level", "techstack", "type", "questionCount"]
+  }
+}
+
